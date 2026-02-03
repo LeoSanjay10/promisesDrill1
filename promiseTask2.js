@@ -11,7 +11,24 @@
     HINT: Use setTimeout for the delay
 */
 
-const promiseTask2 = () => {
+// const promiseTask2 = () => {
+//     console.log("Program started");
+//     const promise = new Promise((resolve, reject) => {
+//         setTimeout(()=>{
+//             resolve("Program complete");
+//         },3000)
+//         setTimeout(()=>{
+//             reject("Program failure");
+//         },2000)
+//         console.log("Program in Progress...");
+//     })
+
+//     promise
+//         .then(result => console.log(result))
+//         .catch(err => console.log(err));
+// }
+
+const promiseTask2 = async () => {
     console.log("Program started");
     const promise = new Promise((resolve, reject) => {
         setTimeout(()=>{
@@ -20,12 +37,16 @@ const promiseTask2 = () => {
         setTimeout(()=>{
             reject("Program failure");
         },2000)
-        console.log("Program in Progress...");
     })
-
-    promise
-        .then(result => console.log(result))
-        .catch(err => console.log(err));
+    console.log(promise);
+    console.log("Program in Progress...");
+    try{
+        const result = await promise;
+        console.log(result);
+    }
+    catch(err){
+        console.log(err);
+    }
 }
 
 promiseTask2();
