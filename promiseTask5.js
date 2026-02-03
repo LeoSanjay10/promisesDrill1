@@ -12,7 +12,24 @@
            "resolve 2 promises at the same time javascript"
 */
 
-const promiseTask5 = () => {
+// const promiseTask5 = () => {
+//     const promise1 = new Promise((resolve,reject) => {
+//         setTimeout(() => {
+//             resolve(10);
+//         },3000)
+//     })
+//     const promise2 = new Promise((resolve,reject) => {
+//         setTimeout(() => {
+//             resolve(20);
+//         },5000)
+//     })
+
+//     Promise.all([promise1,promise2]).then(([result1,result2]) => {
+//         console.log(result1+result2);
+//     })
+// }
+
+const promiseTask5 = async () => {
     const promise1 = new Promise((resolve,reject) => {
         setTimeout(() => {
             resolve(10);
@@ -24,9 +41,10 @@ const promiseTask5 = () => {
         },5000)
     })
 
-    Promise.all([promise1,promise2]).then(([result1,result2]) => {
-        console.log(result1+result2);
-    })
+    const num1 = await promise1;
+    const num2 = await promise2;
+
+    console.log(num1+num2);
 }
 
 promiseTask5();
