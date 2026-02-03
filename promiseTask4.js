@@ -30,7 +30,40 @@
     BONUS: WHY does it work this way?
 */
 
-const promiseTask4 = () => {
+// const promiseTask4 = () => {
+//     console.log("Program started");
+//     const promise1 = new Promise((resolve, reject) => {
+//         setTimeout(()=>{
+//             resolve({data: "Hello, friend!", error: null});
+//         },5000)
+//     })
+//     console.log(promise1);
+//     console.log("Program in progress...");
+    
+//     promise1
+//         .then(result => {
+//             console.log(result);
+//             return new Promise(resolve => {
+//                 setTimeout(() => {
+//                     resolve("First promise chain complete!");
+//                 },2000)
+//             })
+//         })
+//         .then(result => console.log(result));
+    
+//     promise1
+//         .then((result) => {
+//             console.log(result);
+//             return new Promise((resolve) => {
+//                 setTimeout(() => {
+//                     resolve("Second promise chain complete!");
+//                 },10000)
+//             })
+//         })
+//         .then(result => console.log(result));
+// }
+
+const promiseTask4 = async () => {
     console.log("Program started");
     const promise1 = new Promise((resolve, reject) => {
         setTimeout(()=>{
@@ -40,27 +73,25 @@ const promiseTask4 = () => {
     console.log(promise1);
     console.log("Program in progress...");
     
-    promise1
-        .then(result => {
-            console.log(result);
-            return new Promise(resolve => {
-                setTimeout(() => {
-                    resolve("First promise chain complete!");
-                },2000)
-            })
-        })
-        .then(result => console.log(result));
+    const result1 = await promise1;
+    console.log(result1);
     
-    promise1
-        .then((result) => {
-            console.log(result);
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    resolve("Second promise chain complete!");
-                },10000)
-            })
-        })
-        .then(result => console.log(result));
+    const result2 = await new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("First promise chain complete!");
+        },2000)
+    })
+
+    console.log(result2);
+    console.log(result1);
+    
+    const result3 = await new Promise(resolve => {
+        setTimeout(() => {
+            resolve("Second promise chain complete!");
+        },10000)
+    })
+    console.log(result3);
 }
+
 
 promiseTask4();
