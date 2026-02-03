@@ -14,22 +14,45 @@
     HINT: Use setTimeout for the delay
 */
 
-const promiseTask3 = () => {
+// const promiseTask3 = () => {
+//     console.log("Program Started");
+//     const promise = new Promise((resolve,reject) => {
+//         setTimeout(() => {
+//             resolve("Step 1 complete");
+//         },3000)
+//     })
+//     console.log(promise);
+//     console.log("Program in progress...");
+//     promise
+//         .then(result => console.log(result))
+//         .then(result => new Promise((resolve, reject) => {
+//             setTimeout(() => {
+//                 resolve("Step 2 complete");
+//             },3000)
+//         })).then(result => console.log(result))
+//         .catch(err => console.log(err));
+// }
+
+const promiseTask3 = async () => {
     console.log("Program Started");
     const promise = new Promise((resolve,reject) => {
         setTimeout(() => {
             resolve("Step 1 complete");
         },3000)
-        console.log("Program in progress...");
     })
-    promise
-        .then(result => console.log(result))
-        .then(result => new Promise((resolve, reject) => {
-            setTimeout(() => {
-                resolve("Step 2 complete");
-            },3000)
-        })).then(result => console.log(result))
-        .catch(err => console.log(err));
+    console.log(promise);
+    console.log("Program in progress...");
+
+    const result1 = await promise;
+    console.log(result1);
+    
+    const result2 = await new Promise((resolve,reject) => {
+        setTimeout(() => {
+            resolve("Step 2 Complete");
+        },3000)
+    })
+
+    console.log(result2);
 }
 
 promiseTask3();
